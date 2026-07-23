@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: raw
+    database: PORTFOLIO_DB
+    schema: RAW
+    tables:
+      - name: dim_item
+      - name: dim_planogram
+      - name: dim_store
+      - name: fact_sales_weekly
+      - name: fact_pog_share_weekly
+      - name: fact_basket_test
+      - name: fact_basket_control_beer
+      - name: fact_basket_control_dairy
+      - name: fact_stock_beer
+      - name: fact_stock_dairy
+      - name: cube_compliance_beer_fixed
+      - name: cube_compliance_dairy_fixed

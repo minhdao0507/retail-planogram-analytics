@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_dim_item
+    columns:
+      - name: item_id
+        tests: [not_null, unique]
+      - name: category_true
+        tests:
+          - accepted_values:
+              values: ['beer', 'dairy', 'meat', 'fish', 'other']
+
+  - name: stg_dim_store
+    columns:
+      - name: store_id
+        tests: [not_null, unique]
+      - name: role
+        tests:
+          - accepted_values:
+              values: ['test_beer', 'test_dairy', 'control_beer', 'control_dairy', 'other']
+
+  - name: stg_fact_sales_weekly
+    columns:
+      - name: store_id
+        tests: [not_null]
+
+  - name: stg_fact_pog_share_weekly
+    columns:
+      - name: store_id
+        tests: [not_null]
+
+  - name: stg_fact_basket_test
+  - name: stg_fact_basket_control_beer
+  - name: stg_fact_basket_control_dairy
+  - name: stg_fact_stock_beer
+  - name: stg_fact_stock_dairy
+  - name: stg_dim_planogram
+  - name: stg_cube_compliance_beer
+  - name: stg_cube_compliance_dairy

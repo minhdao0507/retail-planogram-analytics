@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: mart_execution_compliance
+    description: >
+      Weekly, per-store share of category sales from items outside the planogram.
+      The behavioral test for whether a planogram reset actually happened on-shelf.
+    columns:
+      - name: store_id
+        tests: [not_null]
+
+  - name: mart_baseline_comparison
+    description: >
+      Weekly (test - control) / control ratio by category, reproducing the analysts'
+      own comparison to show the baseline gap moved before the trial started.
+
+  - name: mart_event_study
+    description: >
+      Dairy sales indexed to each store's own pre-period and netted against control,
+      aligned on weeks-since-implementation.
+    columns:
+      - name: store_id
+        tests: [not_null]
+
+  - name: mart_compliance_anomalies
+    description: >
+      Flags stores where the compliance pipeline silently reported zero while
+      source stock data existed for that period.
