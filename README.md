@@ -59,8 +59,25 @@ relationship; below 1.0 means underperforming control, above means outperforming
 
 ## Stack
 
-Snowflake (warehouse), dbt-snowflake (transformation + tests), Python/pandas
-(initial load only).
+Snowflake (warehouse), dbt-snowflake (transformation + tests), Looker/LookML
+(semantic layer), Python/pandas (initial load only).
+
+## Semantic layer (Looker / LookML)
+
+`looker/` contains a LookML project on top of the marts: one view per mart
+(`looker/views/*.view.lkml`) plus a model file wiring them into four explores
+(`looker/retail_planogram_analytics.model.lkml`).
+
+To use it:
+
+1. Create a Looker connection (Admin → Connections) pointing at `PORTFOLIO_DB` /
+   `PORTFOLIO_WH` on the same Snowflake account, named `snowflake_portfolio`
+   (or update the `connection:` line in the model file to match).
+2. Create a new LookML project and either paste in these files directly or point
+   the project at this repo's `looker/` folder via Looker's git integration.
+3. Validate the LookML (IDE → Validate LookML), then explore `mart_event_study`
+   to see the index-vs-control trajectory, or `mart_execution_compliance` for the
+   non-planogram sales share over time.
 
 ## Setup
 
@@ -95,7 +112,8 @@ Snowflake (warehouse), dbt-snowflake (transformation + tests), Python/pandas
 
 ## Roadmap
 
-- [ ] Looker (LookML) semantic layer + dashboard on the marts
+- [x] Looker (LookML) semantic layer on the marts
+- [ ] Looker dashboard/Look built on top of the explores
 - [ ] DOMO dashboard as an alternate BI layer
 - [ ] CI (GitHub Actions running `dbt test` on every push)
 
