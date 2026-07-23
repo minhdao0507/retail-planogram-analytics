@@ -68,9 +68,17 @@ Snowflake (warehouse), dbt-snowflake (transformation + tests), Looker/LookML
 (`looker/views/*.view.lkml`) plus a model file wiring them into four explores
 (`looker/retail_planogram_analytics.model.lkml`).
 
-To use it:
+**Honest status:** this LookML was written directly against Looker's syntax and
+modeling conventions, but has not been validated against a live Looker instance.
+As of 2026, Looker no longer offers a self-serve trial; access requires a sales
+demo call and enterprise pricing (~$36k+/year), which isn't practical for a
+personal project. The code demonstrates familiarity with LookML's structure
+(views, dimension groups, measures, explores) rather than hands-on platform
+experience.
 
-1. Create a Looker connection (Admin → Connections) pointing at `PORTFOLIO_DB` /
+If you do have Looker access:
+
+1. Create a connection (Admin → Connections) pointing at `PORTFOLIO_DB` /
    `PORTFOLIO_WH` on the same Snowflake account, named `snowflake_portfolio`
    (or update the `connection:` line in the model file to match).
 2. Create a new LookML project and either paste in these files directly or point
