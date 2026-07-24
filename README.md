@@ -10,11 +10,11 @@ claim properly.
 - **Dimensional modeling**: raw transactional data (36M+ basket-level rows across test
   and control stores) reshaped into a clean staging → marts layer
 - **Data quality guardrails**: schema tests, uniqueness/not-null checks, and a custom
-  business-rule test (a share must fall within [0, 1]) — the exact class of bug that a
+  business-rule test (a share must fall within [0, 1]), the exact class of bug that a
   broken metric formula in the original analysis produced
 - **Behavioral execution tracking**: a mart that answers "did the intervention actually
   happen?" by measuring the share of sales still coming from delisted items, per store,
-  per week — rather than trusting a compliance report at face value
+  per week, rather than trusting a compliance report at face value
 - **Event-study design**: sales indexed to each store's own pre-period and netted
   against control, aligned on weeks-since-implementation (not a fixed calendar window),
   reproducing a dip → recovery → positive trajectory that a naive 8-week average erased
@@ -42,7 +42,7 @@ Raw parquet/CSV (materials/data-clean)
 
 The event-study mart reproduces the original finding almost exactly: a reset dip
 immediately after implementation, recovery by week 7, and a positive trajectory by
-week 8 — right where a fixed 8-week measurement window would have stopped looking.
+week 8, right where a fixed 8-week measurement window would have stopped looking.
 
 | Weeks since reset | Median index vs. control |
 |---|---|
@@ -123,7 +123,7 @@ If you do have Looker access:
 - [x] Looker (LookML) semantic layer on the marts
 - [ ] Looker dashboard/Look built on top of the explores
 - [ ] DOMO dashboard as an alternate BI layer
-- [ ] CI (GitHub Actions running `dbt test` on every push)
+- [x] CI (GitHub Actions running `dbt test` on every push)
 
 ## Note on the data
 
