@@ -1,4 +1,4 @@
-# Retail Planogram Analytics — dbt + Snowflake
+# Retail Planogram Analytics `dbt + Snowflake`
 
 A data engineering portfolio project built on a retail category-management case study:
 auditing a retailer's claim that a planogram (shelf layout) change showed "no measurable
